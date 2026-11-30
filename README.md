@@ -233,8 +233,6 @@ To build the optimized client bundle for deployment:
 ```bash
 npm run build
 ```
-The compiled assets will be output to `client/dist/`. The Express backend is pre-configured to automatically serve `client/dist` in production mode.
-
 ---
 
 ## 👤 Author
