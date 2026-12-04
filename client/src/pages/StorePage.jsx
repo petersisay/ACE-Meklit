@@ -155,6 +155,8 @@ const StorePage = () => {
   const [sortBy, setSortBy] = useState('newest');
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchProducts = async () => {
       try {
         const params = {};
@@ -169,6 +171,8 @@ const StorePage = () => {
         }
 
         const { data } = await productsApi.getAll(params);
+        if (cancelled) return;
+
         // Filter out legacy demo clutter while allowing all valid uploaded and catalog products
         const cleanData = (data || []).filter(
           (p) =>
@@ -187,19 +191,21 @@ const StorePage = () => {
           setProducts([]);
         }
       } catch (err) {
+        if (cancelled) return;
         console.error('Failed to load products from API, using default Meklit catalog:', err);
         let filtered = [...DEFAULT_MEKLIT_PRODUCTS];
         if (selectedCategory && selectedCategory !== 'All') {
           filtered = filtered.filter((p) => p.category === selectedCategory);
         }
         if (searchKeyword.trim()) {
-          const q = searchKeyword.toLowerCase();
-          filtered = filtered.filter(
-            (p) =>
-              p.name.toLowerCase().includes(q) ||
-              p.description.toLowerCase().includes(q) ||
-              (p.scriptureReference && p.scriptureReference.toLowerCase().includes(q))
-          );
+          const tokens = searchKeyword.trim().toLowerCase().split(/\s+/).filter(Boolean);
+          filtered = filtered.filter((p) => {
+            const haystack = `${p.name} ${p.description} ${p.category} ${p.scriptureReference || ''}`.toLowerCase();
+            return tokens.every((tok) => {
+              const singular = tok.endsWith('s') && tok.length > 2 ? tok.slice(0, -1) : tok;
+              return haystack.includes(tok) || haystack.includes(singular);
+            });
+          });
         }
         if (sortBy === 'price-low') {
           filtered.sort((a, b) => a.price - b.price);
@@ -208,11 +214,19 @@ const StorePage = () => {
         }
         setProducts(filtered);
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
 
-    fetchProducts();
+    const delay = searchKeyword.trim() ? 250 : 0;
+    const timer = setTimeout(fetchProducts, delay);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [selectedCategory, searchKeyword, sortBy]);
 
   const handleCategoryChange = (cat) => {

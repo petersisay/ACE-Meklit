@@ -1,5 +1,35 @@
 const Product = require('../models/Product');
 
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const expandSearchToken = (rawToken) => {
+  const lower = rawToken.toLowerCase();
+  const variants = new Set([lower]);
+
+  if (lower.endsWith('ies') && lower.length > 3) {
+    variants.add(lower.slice(0, -3) + 'y');
+    variants.add(lower.slice(0, -1));
+  } else if (lower.endsWith('es') && lower.length > 3) {
+    variants.add(lower.slice(0, -2));
+    variants.add(lower.slice(0, -1));
+  } else if (lower.endsWith('s') && lower.length > 2) {
+    variants.add(lower.slice(0, -1));
+  }
+
+  for (const v of Array.from(variants)) {
+    if (v === 'hoodie') variants.add('hoddie');
+    if (v === 'hoddie') variants.add('hoodie');
+    if (v === 'tshirt') {
+      variants.add('t-shirt');
+      variants.add('shirt');
+    }
+    if (v === 't-shirt') variants.add('tshirt');
+    if (v === 'tee') variants.add('t-shirt');
+  }
+
+  return Array.from(variants).map(escapeRegex);
+};
+
 const OFFICIAL_CATEGORIES = [
   'ACE Logo Products',
   'Bible Verse Products',
@@ -143,16 +173,21 @@ const getProducts = async (req, res, next) => {
       filter.isFeatured = true;
     }
 
-    if (keyword) {
-      filter.$and = [
-        {
-          $or: [
-            { name: { $regex: keyword, $options: 'i' } },
-            { description: { $regex: keyword, $options: 'i' } },
-            { scriptureReference: { $regex: keyword, $options: 'i' } },
-          ],
-        },
-      ];
+    if (keyword && keyword.trim()) {
+      const tokens = keyword.trim().split(/\s+/).filter(Boolean);
+      if (tokens.length > 0) {
+        filter.$and = tokens.map((token) => {
+          const pattern = expandSearchToken(token).join('|');
+          return {
+            $or: [
+              { name: { $regex: pattern, $options: 'i' } },
+              { description: { $regex: pattern, $options: 'i' } },
+              { category: { $regex: pattern, $options: 'i' } },
+              { scriptureReference: { $regex: pattern, $options: 'i' } },
+            ],
+          };
+        });
+      }
     }
 
     let query = Product.find(filter);
