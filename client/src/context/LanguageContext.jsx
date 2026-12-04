@@ -57,6 +57,9 @@ const translations = {
     store_items_in: 'items in',
     store_no_products: 'No products found',
     store_reset_filters: 'Reset Filters',
+    store_sort_newest: 'Newest Arrivals',
+    store_sort_price_low: 'Price: Low to High',
+    store_sort_price_high: 'Price: High to Low',
 
     // Media
     media_title: 'GOSPEL MUSIC & SERMONS',
@@ -65,8 +68,10 @@ const translations = {
     media_all: 'All Content',
     media_music: '🎵 Full Album Musics',
     media_preaching: '📖 Apostolic Preachings',
-    media_sec_music: '⇒ Full AlbumMusics',
+    media_sec_music: '⇒ Full Album Musics',
     media_sec_preaching: '⇒ Best Preachings',
+    media_view_all_music: 'View All Music',
+    media_view_all_preaching: 'View All Sermons',
     media_watch: 'Watch on YouTube',
 
     // Cart & Checkout
@@ -201,6 +206,9 @@ const translations = {
     store_items_in: 'ምርቶች በ',
     store_no_products: 'ምንም የተገኘ ምርት የለም',
     store_reset_filters: 'ማጣሪያውን መልስ',
+    store_sort_newest: 'አዲስ የገቡ',
+    store_sort_price_low: 'ዋጋ፡ ከዝቅተኛ ወደ ከፍተኛ',
+    store_sort_price_high: 'ዋጋ፡ ከከፍተኛ ወደ ዝቅተኛ',
 
     // Media
     media_title: 'የወንጌል መዝሙራት እና ስብከቶች',
@@ -211,6 +219,8 @@ const translations = {
     media_preaching: '📖 ሐዋርያዊ ስብከቶች',
     media_sec_music: '⇒ ሙሉ አልበም መዝሙራት',
     media_sec_preaching: '⇒ ምርጥ ስብከቶች',
+    media_view_all_music: 'ሁሉንም መዝሙራት ይመልከቱ',
+    media_view_all_preaching: 'ሁሉንም ስብከቶች ይመልከቱ',
     media_watch: 'በዩቲዩብ ይመልከቱ',
 
     // Cart & Checkout

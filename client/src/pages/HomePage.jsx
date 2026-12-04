@@ -224,7 +224,7 @@ const HomePage = () => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
               <h3 style={{ fontSize: '1.35rem', color: '#0f172a' }}>{t('media_music')}</h3>
               <Link to="/media?type=music" style={{ color: '#1e3a8a', fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                {t('store_view_all')} <ArrowRight size={14} />
+                {t('media_view_all_music')} <ArrowRight size={14} />
               </Link>
             </div>
             <div className="media-grid">
@@ -238,7 +238,7 @@ const HomePage = () => {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
               <h3 style={{ fontSize: '1.35rem', color: '#0f172a' }}>{t('media_preaching')}</h3>
               <Link to="/media?type=preaching" style={{ color: '#1e3a8a', fontWeight: 600, fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                {t('store_view_all')} <ArrowRight size={14} />
+                {t('media_view_all_preaching')} <ArrowRight size={14} />
               </Link>
             </div>
             <div className="media-grid">

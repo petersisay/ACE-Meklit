@@ -15,7 +15,8 @@ const LoginPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const redirect = new URLSearchParams(location.search).get('redirect') || '/profile';
+  const fromState = location.state?.from ? `${location.state.from.pathname}${location.state.from.search || ''}` : null;
+  const redirect = new URLSearchParams(location.search).get('redirect') || fromState || '/profile';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,7 +27,7 @@ const LoginPage = () => {
     setSubmitting(false);
 
     if (res.success) {
-      if (res.data.role === 'admin' && !location.search) {
+      if (res.data.role === 'admin' && !new URLSearchParams(location.search).get('redirect') && !fromState) {
         navigate('/admin');
       } else {
         navigate(redirect.startsWith('/') ? redirect : `/${redirect}`);

@@ -148,8 +148,8 @@ const StorePage = () => {
     'Holy Bible Covers and Books': t('store_cat_books'),
   };
 
-  const [products, setProducts] = useState(DEFAULT_MEKLIT_PRODUCTS);
-  const [loading, setLoading] = useState(false);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchKeyword, setSearchKeyword] = useState('');
   const [sortBy, setSortBy] = useState('newest');
@@ -314,9 +314,9 @@ const StorePage = () => {
                 className="form-select"
                 style={{ width: 'auto', minWidth: '180px' }}
               >
-                <option value="newest">Newest Arrivals</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
+                <option value="newest">{t('store_sort_newest')}</option>
+                <option value="price-low">{t('store_sort_price_low')}</option>
+                <option value="price-high">{t('store_sort_price_high')}</option>
               </select>
             </div>
           </div>
@@ -359,7 +359,7 @@ const StorePage = () => {
               {t('store_reset_filters')}
             </button>
           </div>
-        ) : selectedCategory === 'All' && !searchKeyword && products.length > 0 ? (
+        ) : selectedCategory === 'All' && !searchKeyword && sortBy === 'newest' && products.length > 0 ? (
           /* Grouped category display */
           <div>
             {aceLogoItems.length > 0 && (
