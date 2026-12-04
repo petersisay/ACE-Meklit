@@ -506,9 +506,10 @@ h1, h2, h3, h4, .font-serif {
 }
 
 .product-price {
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: var(--primary-dark);
+  white-space: nowrap;
 }
 
 /* Media / Video Cards */

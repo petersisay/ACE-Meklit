@@ -3,6 +3,7 @@ import { User, Package, Clock, CheckCircle, Save, AlertCircle } from 'lucide-rea
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ordersApi, authApi } from '../services/api';
+import { formatPrice } from '../utils/formatPrice';
 
 const ProfilePage = () => {
   const { user, updateUser } = useAuth();
@@ -243,7 +244,7 @@ const ProfilePage = () => {
                         {order.orderItems.length} {language === 'am' ? 'ዕቃ(ዎች)' : `item${order.orderItems.length > 1 ? 's' : ''}`}
                       </td>
                       <td style={{ padding: '1rem 1rem', fontWeight: 700, color: '#0f172a' }}>
-                        ${Number(order.totalPrice).toFixed(2)}
+                        {formatPrice(order.totalPrice)}
                       </td>
                       <td style={{ padding: '1rem 1rem' }}>
                         {order.isPaid ? (

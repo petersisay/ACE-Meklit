@@ -17,6 +17,7 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { ordersApi } from '../services/api';
 import ChapaTestModal from '../components/ChapaTestModal';
+import { formatPrice } from '../utils/formatPrice';
 
 const CheckoutPage = () => {
   const { cartItems, totalPrice, clearCart, addToCart } = useCart();
@@ -75,7 +76,7 @@ const CheckoutPage = () => {
                 {
                   _id: '672b10000000000000000001',
                   name: 'ACE Meklit T-Shirt',
-                  price: 19.99,
+                  price: 900,
                   image: '/Images/peter_tshirt.png',
                 },
                 1
@@ -83,7 +84,7 @@ const CheckoutPage = () => {
             }}
             style={{ backgroundColor: '#16a34a', borderColor: '#16a34a' }}
           >
-            {language === 'am' ? '+ ፈጣን የሙከራ እቃ ያክሉ ($19.99)' : '+ Add Test Item ($19.99)'}
+            {language === 'am' ? '+ ፈጣን የሙከራ እቃ ያክሉ (900 ETB)' : '+ Add Test Item (900 ETB)'}
           </button>
           <Link to="/store" className="btn btn-secondary">
             {language === 'am' ? 'ወደ መደብር ይመለሱ' : 'Browse Store Products'}
@@ -690,12 +691,12 @@ const CheckoutPage = () => {
                         {item.name}
                       </h4>
                       <p style={{ margin: '0.2rem 0 0 0', fontSize: '0.82rem', color: '#64748b' }}>
-                        {item.qty} × ${item.price.toFixed(2)}
+                        {item.qty} × {formatPrice(item.price)}
                       </p>
                     </div>
                   </div>
                   <span style={{ fontWeight: 600, color: '#0f172a', fontSize: '0.92rem' }}>
-                    ${(item.price * item.qty).toFixed(2)}
+                    {formatPrice(item.price * item.qty)}
                   </span>
                 </div>
               ))}
@@ -704,7 +705,7 @@ const CheckoutPage = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', borderTop: '1px solid #e2e8f0', paddingTop: '1rem', fontSize: '0.9rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748b' }}>
                 <span>{language === 'am' ? 'የእቃዎች ድምር' : 'Items Subtotal'}</span>
-                <span style={{ fontWeight: 600, color: '#0f172a' }}>${totalPrice}</span>
+                <span style={{ fontWeight: 600, color: '#0f172a' }}>{formatPrice(totalPrice)}</span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', color: '#64748b' }}>
@@ -733,7 +734,7 @@ const CheckoutPage = () => {
                   {language === 'am' ? 'አጠቃላይ የሚከፈለው' : 'Total Amount Due'}
                 </span>
                 <span style={{ fontSize: '1.35rem', fontWeight: 800, color: '#1e3a8a' }}>
-                  ${totalPrice}
+                  {formatPrice(totalPrice)}
                 </span>
               </div>
             </div>

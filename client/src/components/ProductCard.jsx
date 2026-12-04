@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, Eye } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
+import { formatPrice } from '../utils/formatPrice';
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
@@ -84,7 +85,7 @@ const ProductCard = ({ product }) => {
         )}
 
         <div className="product-footer">
-          <span className="product-price">${Number(product.price).toFixed(2)}</span>
+          <span className="product-price">{formatPrice(product.price)}</span>
           <div style={{ display: 'flex', gap: '0.4rem' }}>
             <Link
               to={`/product/${product._id}`}

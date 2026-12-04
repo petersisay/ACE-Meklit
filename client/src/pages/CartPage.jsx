@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, ShoppingBag, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
+import { formatPrice } from '../utils/formatPrice';
 
 const CartPage = () => {
   const { cartItems, updateQuantity, removeFromCart, clearCart, totalPrice, totalItems } = useCart();
@@ -142,7 +143,7 @@ const CartPage = () => {
                     )}
                   </div>
                   <div style={{ fontSize: '0.9rem', color: '#64748b', marginTop: '0.2rem' }}>
-                    Unit Price: ${Number(item.price).toFixed(2)}
+                    Unit Price: {formatPrice(item.price)}
                   </div>
                 </div>
 
@@ -178,7 +179,7 @@ const CartPage = () => {
 
                 {/* Item Total */}
                 <div style={{ minWidth: '80px', textAlign: 'right', fontWeight: 700, fontSize: '1.1rem', color: '#0f172a' }}>
-                  ${(item.price * item.qty).toFixed(2)}
+                  {formatPrice(item.price * item.qty)}
                 </div>
 
                 {/* Remove button */}
@@ -218,7 +219,7 @@ const CartPage = () => {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', color: '#64748b' }}>
             <span>{t('cart_subtotal')} ({totalItems})</span>
-            <span>${totalPrice}</span>
+            <span>{formatPrice(totalPrice)}</span>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', color: '#64748b' }}>
@@ -240,7 +241,7 @@ const CartPage = () => {
             }}
           >
             <span>{t('cart_total')}</span>
-            <span style={{ color: '#1e3a8a' }}>${totalPrice}</span>
+            <span style={{ color: '#1e3a8a' }}>{formatPrice(totalPrice)}</span>
           </div>
 
           <button

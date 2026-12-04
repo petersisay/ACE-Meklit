@@ -10,8 +10,6 @@ const categories = [
   'ACE Logo Products',
   'Bible Verse Products',
   'Holy Bible Covers and Books',
-  'Apparel',
-  'Accessories',
 ];
 
 export const DEFAULT_MEKLIT_PRODUCTS = [
@@ -20,7 +18,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Hoddie',
     description: 'ACE Logo official heavyweight hoodie. Scripture Thread, Covenant Cotton, Verity Wear.',
     category: 'ACE Logo Products',
-    price: 19.99,
+    price: 2520,
     image: '/Images/hoddie.png',
     countInStock: 30,
     isFeatured: true,
@@ -31,7 +29,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Cap',
     description: 'ACE faith cap displaying the Apostolic Church of Ethiopia monogram.',
     category: 'ACE Logo Products',
-    price: 1.99,
+    price: 720,
     image: '/Images/hat.png',
     countInStock: 50,
     isFeatured: true,
@@ -42,7 +40,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Jacket',
     description: 'Weather-resistant ACE branded winter jacket designed for purposeful style.',
     category: 'ACE Logo Products',
-    price: 29.99,
+    price: 3240,
     image: '/Images/jacket.png',
     countInStock: 20,
     isFeatured: true,
@@ -53,7 +51,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Tea Mug',
     description: 'High-gloss ceramic tea mug with ACE emblem for your daily devotional.',
     category: 'ACE Logo Products',
-    price: 0.99,
+    price: 450,
     image: '/Images/mug.png',
     countInStock: 60,
     isFeatured: false,
@@ -64,7 +62,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'T-Shirt',
     description: '100% premium cotton graphic shirt featuring Apostolic Church of Ethiopia faith typography.',
     category: 'ACE Logo Products',
-    price: 12.99,
+    price: 1170,
     image: '/Images/shirt.png',
     countInStock: 35,
     isFeatured: true,
@@ -75,7 +73,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Shirt',
     description: 'Everyday comfortable pre-shrunk cotton tee with subtle ACE faith design.',
     category: 'ACE Logo Products',
-    price: 2.99,
+    price: 900,
     image: '/Images/t-shirt.png',
     countInStock: 45,
     isFeatured: false,
@@ -86,7 +84,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Bible Verse Hoddie',
     description: 'Scripture Thread hoodie with inspiring biblical verses woven into Covenant Cotton.',
     category: 'Bible Verse Products',
-    price: 19.99,
+    price: 2700,
     image: '/Images/peter_hoddie.png',
     countInStock: 25,
     isFeatured: true,
@@ -97,7 +95,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Bible Verse Coffee Cup',
     description: 'Ceramic coffee cup featuring biblical scriptures to inspire your mornings.',
     category: 'Bible Verse Products',
-    price: 6.99,
+    price: 630,
     image: '/Images/coffee_cup.png',
     countInStock: 40,
     isFeatured: true,
@@ -108,7 +106,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Bible Verse Tote Bag',
     description: 'Durable eco-friendly canvas tote bag with scripture imprint, perfect for Holy Bibles and books.',
     category: 'Bible Verse Products',
-    price: 1.99,
+    price: 450,
     image: '/Images/bag.png',
     countInStock: 50,
     isFeatured: false,
@@ -119,7 +117,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Bible Cover',
     description: 'Protective handcrafted Holy Bible cover case with zip closure to safeguard scripture.',
     category: 'Holy Bible Covers and Books',
-    price: 9.99,
+    price: 1620,
     image: '/Images/Bible cover.jpg',
     countInStock: 30,
     isFeatured: true,
@@ -130,7 +128,7 @@ export const DEFAULT_MEKLIT_PRODUCTS = [
     name: 'Biblical Books',
     description: 'ቃሉ ይናገር (Kalu Ynager) — Sound biblical teachings and doctrine from Bishop Teklemariam Gezahagne.',
     category: 'Holy Bible Covers and Books',
-    price: 4.99,
+    price: 540,
     image: '/Images/kalu ynager.jpg',
     countInStock: 55,
     isFeatured: true,
@@ -148,8 +146,6 @@ const StorePage = () => {
     'ACE Logo Products': t('store_cat_logo'),
     'Bible Verse Products': t('store_cat_verse'),
     'Holy Bible Covers and Books': t('store_cat_books'),
-    'Apparel': t('store_cat_apparel') || 'Apparel',
-    'Accessories': t('store_cat_accessories') || 'Accessories',
   };
 
   const [products, setProducts] = useState(DEFAULT_MEKLIT_PRODUCTS);
@@ -233,16 +229,12 @@ const StorePage = () => {
   const aceLogoItems = products.filter((p) => p.category === 'ACE Logo Products');
   const bibleVerseItems = products.filter((p) => p.category === 'Bible Verse Products');
   const bibleCoverItems = products.filter((p) => p.category === 'Holy Bible Covers and Books');
-  const apparelItems = products.filter((p) => p.category === 'Apparel');
-  const accessoriesItems = products.filter((p) => p.category === 'Accessories');
-    const otherItems = products.filter(
+  const otherItems = products.filter(
     (p) =>
       ![
         'ACE Logo Products',
         'Bible Verse Products',
         'Holy Bible Covers and Books',
-        'Apparel',
-        'Accessories',
       ].includes(p.category)
   );
 
@@ -415,41 +407,11 @@ const StorePage = () => {
               </div>
             )}
 
-            {apparelItems.length > 0 && (
-              <div style={{ marginBottom: '3.5rem' }}>
-                <div style={{ borderBottom: '2px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.75rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', color: '#1e3a8a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    ⇒ {categoryLabels['Apparel']}
-                  </h2>
-                </div>
-                <div className="products-grid">
-                  {apparelItems.map((product) => (
-                    <ProductCard key={product._id} product={product} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {accessoriesItems.length > 0 && (
-              <div style={{ marginBottom: '3.5rem' }}>
-                <div style={{ borderBottom: '2px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.75rem' }}>
-                  <h2 style={{ fontSize: '1.5rem', color: '#1e3a8a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    ⇒ {categoryLabels['Accessories']}
-                  </h2>
-                </div>
-                <div className="products-grid">
-                  {accessoriesItems.map((product) => (
-                    <ProductCard key={product._id} product={product} />
-                  ))}
-                </div>
-              </div>
-            )}
-
             {otherItems.length > 0 && (
               <div style={{ marginBottom: '3.5rem' }}>
                 <div style={{ borderBottom: '2px solid #e2e8f0', paddingBottom: '0.75rem', marginBottom: '1.75rem' }}>
                   <h2 style={{ fontSize: '1.5rem', color: '#1e3a8a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    ⇒ {t('store_cat_other') || 'More Products'}
+                    ⇒ {t('store_cat_other')}
                   </h2>
                 </div>
                 <div className="products-grid">

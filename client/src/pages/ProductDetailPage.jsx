@@ -5,6 +5,7 @@ import { productsApi } from '../services/api';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
 import ProductCard from '../components/ProductCard';
+import { formatPrice } from '../utils/formatPrice';
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -170,7 +171,7 @@ const ProductDetailPage = () => {
             )}
 
             <div style={{ fontSize: '2.25rem', fontWeight: 800, color: '#1e3a8a', marginBottom: '1.5rem' }}>
-              ${Number(product.price).toFixed(2)}
+              {formatPrice(product.price)}
             </div>
 
             <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '1.5rem', marginBottom: '1.75rem' }}>

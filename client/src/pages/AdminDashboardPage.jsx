@@ -22,6 +22,7 @@ import {
   authApi,
 } from '../services/api';
 import { extractYouTubeId } from '../components/MediaCard';
+import { formatPrice } from '../utils/formatPrice';
 
 const AdminDashboardPage = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -284,8 +285,7 @@ const AdminDashboardPage = () => {
 
   const totalRevenue = orders
     .filter((o) => o.isPaid)
-    .reduce((acc, o) => acc + (o.totalPrice || 0), 0)
-    .toFixed(2);
+    .reduce((acc, o) => acc + (o.totalPrice || 0), 0);
 
   return (
     <div className="admin-page section container">
@@ -373,7 +373,7 @@ const AdminDashboardPage = () => {
                     <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#64748b' }}>TOTAL REVENUE</span>
                     <DollarSign size={24} />
                   </div>
-                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0f172a' }}>${totalRevenue}</div>
+                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#0f172a' }}>{formatPrice(totalRevenue)}</div>
                   <span style={{ fontSize: '0.8rem', color: '#10b981', fontWeight: 600 }}>From paid orders</span>
                 </div>
 
@@ -432,7 +432,7 @@ const AdminDashboardPage = () => {
                             </td>
                             <td style={{ padding: '0.75rem 1rem' }}>{o.shippingAddress?.fullName}</td>
                             <td style={{ padding: '0.75rem 1rem' }}>{o.orderItems?.length} items</td>
-                            <td style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>${Number(o.totalPrice).toFixed(2)}</td>
+                            <td style={{ padding: '0.75rem 1rem', fontWeight: 700 }}>{formatPrice(o.totalPrice)}</td>
                             <td style={{ padding: '0.75rem 1rem' }}>
                               <span style={{ padding: '0.2rem 0.6rem', borderRadius: '9999px', fontSize: '0.75rem', fontWeight: 700, background: '#eff6ff', color: '#1e3a8a' }}>
                                 {o.status}
@@ -502,13 +502,11 @@ const AdminDashboardPage = () => {
                         <option value="ACE Logo Products">ACE Logo Products</option>
                         <option value="Bible Verse Products">Bible Verse Products</option>
                         <option value="Holy Bible Covers and Books">Holy Bible Covers and Books</option>
-                        <option value="Apparel">Apparel</option>
-                        <option value="Accessories">Accessories</option>
                       </select>
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Price ($) *</label>
+                      <label className="form-label">Price (ETB) *</label>
                       <input
                         type="number"
                         step="0.01"
@@ -516,7 +514,7 @@ const AdminDashboardPage = () => {
                         value={newProduct.price}
                         onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
                         className="form-input"
-                        placeholder="19.99"
+                        placeholder="1080"
                       />
                     </div>
 
@@ -713,7 +711,7 @@ const AdminDashboardPage = () => {
                           <td style={{ padding: '0.75rem 1rem', fontWeight: 600, color: '#0f172a' }}>{p.name}</td>
                           <td style={{ padding: '0.75rem 1rem', color: '#64748b' }}>{p.category}</td>
                           <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#1e3a8a' }}>
-                            ${Number(p.price).toFixed(2)}
+                            {formatPrice(p.price)}
                           </td>
                           <td style={{ padding: '0.75rem 1rem' }}>
                             {p.countInStock > 0 ? (
@@ -775,7 +773,7 @@ const AdminDashboardPage = () => {
                             {o.shippingAddress?.address}, {o.shippingAddress?.city}
                           </td>
                           <td style={{ padding: '0.75rem 1rem', fontWeight: 700, color: '#0f172a' }}>
-                            ${Number(o.totalPrice).toFixed(2)}
+                            {formatPrice(o.totalPrice)}
                           </td>
                           <td style={{ padding: '0.75rem 1rem' }}>
                             {o.isPaid ? (

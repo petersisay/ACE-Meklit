@@ -13,6 +13,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { ordersApi } from '../services/api';
+import { formatPrice } from '../utils/formatPrice';
 
 const ChapaTestModal = ({ isOpen, onClose, order, txRef, onPaymentSuccess }) => {
   const navigate = useNavigate();
@@ -558,7 +559,7 @@ const ChapaTestModal = ({ isOpen, onClose, order, txRef, onPaymentSuccess }) => 
             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.65rem 1rem', backgroundColor: '#f8fafc' }}>
               <span style={{ color: '#64748b' }}>Total Amount / ጠቅላላ ድምር</span>
               <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '1rem' }}>
-                ${Number(order.totalPrice || 0).toFixed(2)} USD
+                {formatPrice(order.totalPrice)}
               </span>
             </div>
           </div>

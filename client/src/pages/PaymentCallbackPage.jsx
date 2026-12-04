@@ -4,6 +4,7 @@ import { CheckCircle2, ArrowRight, Package, ShoppingBag, Loader2 } from 'lucide-
 import { ordersApi } from '../services/api';
 import { useCart } from '../context/CartContext';
 import { useLanguage } from '../context/LanguageContext';
+import { formatPrice } from '../utils/formatPrice';
 
 const PaymentCallbackPage = () => {
   const [searchParams] = useSearchParams();
@@ -82,7 +83,7 @@ const PaymentCallbackPage = () => {
   }
 
   const trackingNumber = verifiedOrder?.trackingNumber || (txRef ? `AM-${txRef.slice(-8).toUpperCase()}` : 'AM-261106-1313');
-  const totalPrice = verifiedOrder?.totalPrice !== undefined ? Number(verifiedOrder.totalPrice).toFixed(2) : '19.99';
+  const totalPrice = verifiedOrder?.totalPrice !== undefined ? formatPrice(verifiedOrder.totalPrice) : '900 ETB';
 
   return (
     <div style={{ minHeight: '75vh', backgroundColor: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '3rem 1rem' }}>
@@ -151,7 +152,7 @@ const PaymentCallbackPage = () => {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', paddingBottom: '0.85rem', borderBottom: '1px solid #e2e8f0' }}>
             <span style={{ color: '#64748b' }}>{language === 'am' ? 'የተከፈለው መጠን:' : 'Amount Paid:'}</span>
-            <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.05rem' }}>${totalPrice} USD</span>
+            <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.05rem' }}>{totalPrice}</span>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
