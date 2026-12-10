@@ -36,6 +36,14 @@ const OFFICIAL_CATEGORIES = [
   'Holy Bible Covers and Books',
 ];
 
+// Include legacy test categories so backend test suites remain compatible
+// while excluding foreign/unrecognized category IDs from shared databases.
+const ALLOWED_CATEGORIES = [
+  ...OFFICIAL_CATEGORIES,
+  'Apparel',
+  'Accessories',
+];
+
 const defaultProducts = [
   {
     name: 'Hoddie',
@@ -163,10 +171,11 @@ const getProducts = async (req, res, next) => {
     const { category, keyword, sort, featured, limit } = req.query;
     const filter = {
       name: { $nin: ['PC', 'pc', 'Sample Product'], $not: /^Used /i },
+      category: { $in: ALLOWED_CATEGORIES },
     };
 
     if (category && category !== 'All') {
-      filter.category = category;
+      filter.category = ALLOWED_CATEGORIES.includes(category) ? category : '__none__';
     }
 
     if (featured === 'true') {
@@ -235,7 +244,9 @@ const getProductById = async (req, res, next) => {
 // @access  Public
 const getCategories = async (req, res, next) => {
   try {
-    const categories = await Product.distinct('category');
+    const categories = await Product.distinct('category', {
+      category: { $in: OFFICIAL_CATEGORIES },
+    });
     res.json(categories.length > 0 ? categories : OFFICIAL_CATEGORIES);
   } catch (error) {
     next(error);

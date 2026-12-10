@@ -173,11 +173,12 @@ const StorePage = () => {
         const { data } = await productsApi.getAll(params);
         if (cancelled) return;
 
-        // Filter out legacy demo clutter while allowing all valid uploaded and catalog products
+        // Filter out legacy demo clutter and non-ACE Meklit catalog entries
         const cleanData = (data || []).filter(
           (p) =>
             p &&
             p.name &&
+            categories.includes(p.category) &&
             !p.name.toLowerCase().startsWith('used ') &&
             p.name.toLowerCase() !== 'pc' &&
             p.name.toLowerCase() !== 'sample product'

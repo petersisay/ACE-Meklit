@@ -68,10 +68,16 @@ const HomePage = () => {
           mediaApi.getAll({ featured: true }),
         ]);
         if (prodRes.data && prodRes.data.length > 0) {
+          const validCategories = [
+            'ACE Logo Products',
+            'Bible Verse Products',
+            'Holy Bible Covers and Books',
+          ];
           const cleanProds = prodRes.data.filter(
             (p) =>
               p &&
               p.image &&
+              validCategories.includes(p.category) &&
               !p.name.toLowerCase().startsWith('used ') &&
               p.name.toLowerCase() !== 'pc' &&
               p.name.toLowerCase() !== 'sample product'
