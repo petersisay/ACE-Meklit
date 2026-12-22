@@ -9,7 +9,6 @@ server/node_modules/
 .env.*.local
 server/.env
 client/.env
-vercel.json
 
 # Build outputs
 dist/
